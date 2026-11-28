@@ -30,6 +30,35 @@ export default function Home(){
     const [newCategory, setNewCategory] = useState<ExpenseCategory>("comida");
 
     const [nextId, setNextId] = useState<number>(9);
+    const filtros: (ExpenseCategory | "todas")[] = [
+        "todas",
+        "comida",
+        "transporte",
+        "ocio",
+        "estudio"
+    ];
+
+    const togglePaid = (id: number) => {
+        setExpenses((prevExpenses) =>
+            prevExpenses.map((expense) =>
+                expense.id === id
+                    ? { ...expense, paid: !expense.paid }
+                    : expense
+            )
+        );
+    };
+
+    const filteredExpenses = expenses.filter((expense) => {
+    const matchesCategory =
+        activeCategory === "todas" ||
+        expense.category === activeCategory;
+
+    const matchesPending =
+        !onlyPending || !expense.paid;
+
+    return matchesCategory && matchesPending;
+});
+
     return(
         <View>
             <Text>Welcome home, {email} </Text>
