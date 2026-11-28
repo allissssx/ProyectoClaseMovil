@@ -60,8 +60,25 @@ export default function Home(){
 });
 
     return(
-        <View>
-            <Text>Welcome home, {email} </Text>
-        </View>
+        <ScrollView style={styles.container}>
+            <Text style={styles.text}>Presupuesto semanal: L. {budget.toFixed(2)}</Text>
+
+            <CustomButton
+                title="-100"
+                variant="secondary"
+                disabled={budget <= 500}
+                onPressButton={() => {
+                    setBudget(prev => Math.max(500, prev - 100));
+                }}
+            />
+
+            <CustomButton
+                title="+100"
+                variant="primary"
+                disabled={budget >= 5000}
+                onPressButton={() => {
+                    setBudget(prev => Math.min(5000, prev + 100));
+                }}
+            />
     )
 }
