@@ -99,5 +99,38 @@ export default function Home(){
                     </Pressable>
                 ))}
             </View>
+
+            <View>
+                {filteredExpenses.map((expense, index) => (
+                    <View key={expense.id} style={styles.expenseCard}>
+
+                        <Text>{index + 1}.</Text>
+
+                        <Text>{expense.description}</Text>
+
+                        <Text>{expense.category}</Text>
+
+                        <Text>L. {expense.amount.toFixed(2)}</Text>
+
+                        <Text>
+                            {expense.paid ? "Pagado" : "Pendiente"}
+                        </Text>
+
+                        <CustomButton
+                            title={
+                                expense.paid
+                                    ? "Marcar como pendiente"
+                                    : "Marcar como pagado"
+                            }
+                            variant="secondary"
+                            onPressButton={() => togglePaid(expense.id)}
+                        />
+
+                    </View>
+                ))}
+            </View>
+        </ScrollView>
+
+        
     )
 }
