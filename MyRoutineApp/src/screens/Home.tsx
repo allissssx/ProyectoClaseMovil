@@ -116,34 +116,49 @@ export default function Home(){
                 ))}
             </View>
 
+            <View style={styles.pendingContainer}>
+                <Text style={styles.filterText}>Solo pendientes</Text>
+                <Switch
+                    value={onlyPending}
+                    onValueChange={setOnlyPending}
+                />
+            </View>
+
             <View>
-                {filteredExpenses.map((expense, index) => (
-                    <View key={expense.id} style={styles.expenseCard}>
+                {filteredExpenses.length === 0 ? (
+                    <Text style={styles.emptyMessage}>
+                        {emptyMessage}
+                    </Text>) : 
+                    (filteredExpenses.map((expense, index) => (
+                        <View key={expense.id} style={styles.expenseCard}>
+                            <Text>{index + 1}.</Text>
 
-                        <Text>{index + 1}.</Text>
+                            <Text>{expense.description}</Text>
 
-                        <Text>{expense.description}</Text>
+                            <Text>{expense.category}</Text>
 
-                        <Text>{expense.category}</Text>
+                            <Text>L. {expense.amount.toFixed(2)}</Text>
 
-                        <Text>L. {expense.amount.toFixed(2)}</Text>
+                            <Text>{expense.paid ? "Pagado" : "Pendiente"}</Text>
 
-                        <Text>
-                            {expense.paid ? "Pagado" : "Pendiente"}
-                        </Text>
+                            <CustomButton
+                                title={
+                                    expense.paid
+                                        ? "Marcar como pendiente"
+                                        : "Marcar como pagado"
+                                }
+                                variant="secondary"
+                                onPressButton={() => togglePaid(expense.id)}
+                            />
 
-                        <CustomButton
-                            title={
-                                expense.paid
-                                    ? "Marcar como pendiente"
-                                    : "Marcar como pagado"
-                            }
-                            variant="secondary"
-                            onPressButton={() => togglePaid(expense.id)}
-                        />
-
-                    </View>
-                ))}
+                            <CustomButton
+                                title="Eliminar"
+                                variant="tertiary"
+                                onPressButton={() => deleteExpense(expense.id)}
+                            />
+                        </View>
+                    ))
+                )}
             </View>
         </ScrollView>
 
@@ -152,47 +167,62 @@ export default function Home(){
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 50,
-    padding:20
-  },
-  text:{
-    fontSize: 20
-  },
-  filtersContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    marginVertical: 15,
-    gap: 8
-},
+    container: {
+        marginTop: 50,
+        padding:20
+    },
+    text:{
+        fontSize: 20
+    },
+    filtersContainer: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        justifyContent: "center",
+        marginVertical: 15,
+        gap: 8
+    },
 
-filterButton: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
-    backgroundColor: "lightgray"
-},
+    filterButton: {
+        paddingVertical: 8,
+        paddingHorizontal: 12,
+        borderRadius: 8,
+        backgroundColor: "lightgray"
+    },
 
-activeFilter: {
-    backgroundColor: "#24327b"
-},
+    activeFilter: {
+        backgroundColor: "#24327b"
+    },
 
-filterText: {
-    color: "black",
-    fontSize: 13
-},
+    filterText: {
+        color: "black",
+        fontSize: 13
+    },
 
-activeFilterText: {
-    color: "white"
-},
+    activeFilterText: {
+        color: "white"
+    },
 
-expenseCard: {
-    padding: 12,
-    marginVertical: 5,
-    marginHorizontal: 15,
-    borderWidth: 1,
-    borderColor: "lightgray",
-    borderRadius: 8
-}
+    expenseCard: {
+        padding: 12,
+        marginVertical: 5,
+        marginHorizontal: 15,
+        borderWidth: 1,
+        borderColor: "lightgray",
+        borderRadius: 8
+    }, 
+
+    pendingContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        marginVertical: 10
+    },
+
+    emptyMessage: {
+        textAlign: "center",
+        fontSize: 16,
+        marginTop: 20,
+        color: "gray"
+    },
 });
