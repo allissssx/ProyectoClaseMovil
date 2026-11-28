@@ -80,5 +80,24 @@ export default function Home(){
                     setBudget(prev => Math.min(5000, prev + 100));
                 }}
             />
+            <View style={styles.filtersContainer}>
+                {filtros.map((category) => (
+                    <Pressable
+                        key={category}
+                        onPress={() => setActiveCategory(category)}
+                        style={[
+                            styles.filterButton,
+                            activeCategory === category && styles.activeFilter
+                        ]}
+                    >
+                        <Text style={[ styles.filterText,
+                                activeCategory === category && styles.activeFilterText]}>
+                            {category === "todas"
+                                ? "Todas"
+                                : category.charAt(0).toUpperCase() + category.slice(1)}
+                        </Text>
+                    </Pressable>
+                ))}
+            </View>
     )
 }
