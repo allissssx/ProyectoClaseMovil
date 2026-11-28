@@ -30,6 +30,7 @@ export default function Home(){
     const [newCategory, setNewCategory] = useState<ExpenseCategory>("comida");
 
     const [nextId, setNextId] = useState<number>(9);
+
     const filtros: (ExpenseCategory | "todas")[] = [
         "todas",
         "comida",
@@ -134,3 +135,49 @@ export default function Home(){
         
     )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    marginTop: 50,
+    padding:20
+  },
+  text:{
+    fontSize: 20
+  },
+  filtersContainer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    marginVertical: 15,
+    gap: 8
+},
+
+filterButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    backgroundColor: "lightgray"
+},
+
+activeFilter: {
+    backgroundColor: "#24327b"
+},
+
+filterText: {
+    color: "black",
+    fontSize: 13
+},
+
+activeFilterText: {
+    color: "white"
+},
+
+expenseCard: {
+    padding: 12,
+    marginVertical: 5,
+    marginHorizontal: 15,
+    borderWidth: 1,
+    borderColor: "lightgray",
+    borderRadius: 8
+}
+});
