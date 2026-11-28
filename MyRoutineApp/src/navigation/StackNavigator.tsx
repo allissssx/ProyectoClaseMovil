@@ -19,18 +19,8 @@ export default function StackNavigator(){
 
     return(
         <Stack.Navigator
-            initialRouteName='LoginScreen'
+            initialRouteName='HomeScreen'
         >
-            <Stack.Screen 
-                name="LoginScreen"
-                component={Login}
-                options={{headerShown: false}}
-            />
-            <Stack.Screen
-                name="RegisterScreen"
-                component={Register}
-            />
-
             <Stack.Screen
                 name="HomeScreen"
                 component={Home}
