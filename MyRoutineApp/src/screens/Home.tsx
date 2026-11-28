@@ -1,4 +1,4 @@
-import { View,Text, StyleSheet, Pressable, ScrollView } from "react-native"
+import { View,Text, StyleSheet, Pressable, ScrollView, Switch } from "react-native"
 import { useState } from "react";
 import { Expense, ExpenseCategory, initialExpenses } from "../utils/types/GastosProps";
 import CustomButton from "../components/CustomButton";
@@ -49,16 +49,31 @@ export default function Home(){
         );
     };
 
+    const deleteExpense = (id: number) => {
+    setExpenses((prevExpenses) =>
+        prevExpenses.filter((expense) => expense.id !== id)
+    );
+};
+
     const filteredExpenses = expenses.filter((expense) => {
-    const matchesCategory =
-        activeCategory === "todas" ||
-        expense.category === activeCategory;
+        const matchesCategory =
+            activeCategory === "todas" ||
+            expense.category === activeCategory;
 
-    const matchesPending =
-        !onlyPending || !expense.paid;
+        const matchesPending =
+            !onlyPending || !expense.paid;
 
-    return matchesCategory && matchesPending;
-});
+        return matchesCategory && matchesPending;
+    });
+
+    const emptyMessage =
+    activeCategory === "todas"
+        ? onlyPending
+            ? "No hay gastos pendientes"
+            : "No hay gastos"
+        : onlyPending
+            ? `No hay gastos de ${activeCategory} pendientes`
+            : `No hay gastos de ${activeCategory}`;
 
     return(
         <ScrollView style={styles.container}>
